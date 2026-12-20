@@ -27,3 +27,4 @@ for(const p of work){
   if(p.delivery!=="download")assert(existsSync("out/work/"+p.slug+".webm"),p.slug);
 }
 assert(statSync("out/Ankit-Kapoor.pdf").size>1000);
+assert.deepEqual(readFileSync("out/Ankit-Kapoor.pdf"),readFileSync("public/Ankit-Kapoor.pdf"));

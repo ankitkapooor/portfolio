@@ -36,7 +36,13 @@
   line-height:1;
   margin:18px 0 21px;
 }
-.name em, .firstQuestion em {color:var(--accent);font-weight:400}
+.name em, .firstQuestion em {
+  color:var(--accent);
+  font:400 .9em/1.12 var(--family-hand);
+  letter-spacing:0;
+}
+.name {font-size:clamp(56px,6.4vw,100px)}
+.sectionTitle :global(.hand) {color:var(--accent);line-height:1.2}
 .pitch {font-size:clamp(23px,2.03vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:500}
 .pitch span {font:1.06em/1 var(--family-hand);color:var(--accent);letter-spacing:0;white-space:nowrap}
 .heroRole,.firstQuestion > div:first-child > p:last-child {margin-top:18px;max-width:48ch;font-size:clamp(17px,1.32vw,21px);line-height:1.5}
@@ -232,9 +238,8 @@
 
 .blockTitle {
   margin: var(--space-9) 0 var(--space-5);
-  font-size: clamp(24px, 2vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font: 400 clamp(26px,2.5vw,36px)/1.2 var(--family-hand);
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -540,7 +545,7 @@
 .statsNote {margin-bottom:32px}
 @media(max-width:600px){
   .hero {padding-block:28px 36px;gap:25px;}
-  .name {font-size:clamp(48px,15vw,84px);margin:12px 0 15px;}
+  .name {font-size:clamp(40px,12.8vw,74px);margin:12px 0 15px;}
   .pitch {font-size:clamp(20px,5.7vw,28px)}
   .heroRole {font-size:16px;line-height:1.44;margin-top:14px;}
   .heroActions {margin-top:18px;gap:12px;font-size:14px}

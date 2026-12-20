@@ -51,7 +51,7 @@ export function Directory(){
   const matches=work.filter(w=>(category==="All"||w.category===category||(category==="Experiments"&&experiments.includes(w.slug)))&&
     [questions[w.slug],w.title,w.tagline,w.category,w.why,...w.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <section className="akBlock" id="library">
-    <h2>Pick a question</h2>
+    <h2 className="hand">Pick a question</h2>
     <div className="akRow">
       <input type="search" aria-label="Search projects" placeholder="Search questions and projects" value={query} onChange={e=>setQuery(e.target.value)}/>
       <select aria-label="Category" value={category} onChange={e=>setCategory(e.target.value)}>

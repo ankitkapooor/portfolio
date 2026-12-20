@@ -35,7 +35,7 @@ export const work: readonly WorkItem[] = [
     title: "Market Entry War Room",
     category: "Strategy",
     tagline:
-      "Ranks 393 US metro areas for a business's next location, then tests whether the winner survives a change in priorities.",
+      "Describe a business, edit the weights and rank 393 U.S. metros using Census ACS data. Monte Carlo simulations show how often the top pick holds up.",
     why: "Market-entry advice usually arrives as one answer. This shows which assumption is actually driving the pick.",
     stack: ["Python", "FastAPI", "React", "Census ACS", "Monte Carlo"],
     demoUrl: "https://warroom.ankitkapoor.me/ui/",
@@ -131,7 +131,7 @@ export const work: readonly WorkItem[] = [
     title: "Bill Buster",
     category: "Healthcare",
     tagline:
-      "Turns a hospital bill into a cited inquiry letter and a phone checklist. Everything runs in the browser, so the bill never leaves the device.",
+      "I was the only engineer on the team that won first place at the USC Marshall AI Product Showdown. Bill Buster checks a bill against CMS coding edits and writes a cited inquiry letter and phone checklist in your browser.",
     why: "Hospital prices are now published, but patients still can't use them. This turns the data into specific questions to ask.",
     stack: ["JavaScript", "PDF.js", "pdf-lib", "CMS NCCI & MUE", "Cloudflare Workers"],
     demoUrl: "https://billbuster.ankitkapoor.me",

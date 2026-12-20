@@ -264,7 +264,11 @@ pre, code, kbd, samp { font-family: var(--family-code); }
   margin-top: 1rem;
 }
 .akPage { max-width: 860px; padding-block: clamp(36px,6vw,96px); overflow-wrap:anywhere; }
-.akPage h1 { font-size:clamp(2.4rem,6vw,4.7rem); line-height:1.04; }
+.akPage h1, .akBlock h2.hand {
+  font:400 clamp(2rem,5vw,4rem)/1.2 var(--family-hand);
+  letter-spacing:0;
+  overflow-wrap:anywhere;
+}
 .akPage h2, .akBlock h2 { font-size:clamp(1.6rem,3vw,2.6rem); }
 .akPage h2 { margin-top:2rem; }
 .akPage > *, .akPage section > *, .akPage article > *, .akBlock > *, .akFeature > *, .akLab > * { margin-block-end:1rem; }

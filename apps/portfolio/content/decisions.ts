@@ -12,7 +12,7 @@ export const experiments = ["flycast","ideology-inventory","wordle-solver"];
 export const briefs: Record<string, {question:string; bet:string; design:string; test:string}> = {
   "orthocode-ai": {
     question:"Which charts are worth automating?",
-    bet:"Radiology offered an easier starting point. At Ascent, I prioritized orthopedic and urology surgery because the work could apply across a larger part of the operation. The team cut coding time per chart tenfold and reached up to 91% CPT accuracy in testing. Those figures belong to Ascent. This independent project has no claim to the same results.",
+    bet:"Radiology offered an easier starting point. At Ascent, I prioritized orthopedic and urology surgery because the work could apply across a larger part of the operation. The team cut coding time per chart tenfold and reached up to 91% CPT accuracy on about 500 test charts. Four U.S. providers used the product to process roughly 200 charts a day. Those figures belong to Ascent. This independent project has no claim to the same results.",
     design:"A reviewer needs to find the evidence for each code quickly. OrthoCode ties a proposal to its source page and checks CMS rules in code. A rules-only system struggles with varied clinical language. A model alone makes it harder to reproduce a policy check.",
     test:"Compare review time and missed errors on the same held-out cases, with and without page citations. Split results by procedure and chart complexity. A fast average can conceal expensive mistakes in a small group."
   },

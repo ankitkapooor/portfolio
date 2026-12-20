@@ -11,6 +11,7 @@ import {
   interests,
   intro,
   languages,
+  letterboxd,
   publication,
   skills,
 } from "@/content/about";
@@ -36,7 +37,7 @@ export function Home({audience}:{audience?:Audience}) {
           <p className={styles.kicker}><span aria-hidden="true">✳</span> Los Angeles · USC Marshall MBA ’28</p>
           <h1 id="hero-heading" className={styles.name}>Ankit <em>Kapoor</em></h1>
           <p className={styles.pitch}>Machine learning engineer,<br/>former team lead <span>and writer.</span></p>
-          <p className={styles.heroRole}>I grew up in Nagpur and studied computer science in Dubai. At Ascent, I led a 15-person AI team that made medical coding 10× faster. Now I’m pursuing my MBA in LA.</p>
+          <p className={styles.heroRole}>I grew up in Nagpur and studied computer science in Dubai. At Ascent, I built and led a 15-person AI team that made medical coding 10× faster. Now I’m pursuing my MBA in LA.</p>
           <div className={styles.heroActions}>
             <a className={styles.ctaPrimary} href="#work">Explore my work <span aria-hidden="true">↓</span></a>
             <Link className={styles.ctaLink} href="/resume">Résumé ↗</Link>
@@ -56,7 +57,7 @@ export function Home({audience}:{audience?:Audience}) {
           </div>
           <RecordSleeve/>
         </div>
-        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":"More questions I’ve chased"}</h2>
+        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":<>More questions <span className="hand">I’ve chased</span></>}</h2>
         <Featured audience={audience}/>
         <div className="akDetour">
           <div><span className="hand">A small detour</span>
@@ -67,7 +68,7 @@ export function Home({audience}:{audience?:Audience}) {
           <div><span className="hand">Off the clock</span>
             <h3>My first book came out when I was fourteen.</h3>
             <p>It was science fiction. These days I write poems and defend my position that Arrival beats Interstellar.</p>
-            <Link href="/personal">More about me →</Link>
+            <div className="akRow"><a href={letterboxd} target="_blank" rel="me noopener noreferrer">My Letterboxd ↗</a><Link href="/personal">More about me →</Link></div>
           </div>
         </div>
         <Directory/>
@@ -191,7 +192,7 @@ export function Home({audience}:{audience?:Audience}) {
       {/* ---- Contact ----------------------------------------------------- */}
       <div className="container">
 
-        <section className="akBlock" id="thinking"><h2>Thinking</h2>
+        <section className="akBlock" id="thinking"><h2 className="hand">Thinking</h2>
           {notes.map(([title,,,slug])=><Link className="akLine" key={slug} href={"/thinking#"+slug}>{title} →</Link>)}
         </section>
       </div>
