@@ -52,7 +52,7 @@ export const work: readonly WorkItem[] = [
     stack: ["TypeScript", "Vite", "Cloudflare Workers", "TypeSafe JEV", "EU 261/2004"],
     demoUrl: "https://exceptionengine.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/exception-engine",
-    casePath: null,
+    casePath: "/work/exception-engine",
   },
   {
     slug: "valuelens",
@@ -64,7 +64,7 @@ export const work: readonly WorkItem[] = [
     stack: ["JavaScript", "Cloudflare Workers", "SEC EDGAR / XBRL", "DCF", "Monte Carlo"],
     demoUrl: "https://valuelens.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/smart-invest",
-    casePath: null,
+    casePath: "/work/valuelens",
   },
   {
     slug: "escalation-frontier",
@@ -76,7 +76,7 @@ export const work: readonly WorkItem[] = [
     stack: ["TypeScript", "React", "Node.js", "TypeSafe JEV", "Claude Sonnet 4.5", "BANKING77"],
     demoUrl: "https://escalation.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/escalation-frontier",
-    casePath: null,
+    casePath: "/work/escalation-frontier",
   },
   {
     slug: "orthocode-ai",
@@ -88,7 +88,7 @@ export const work: readonly WorkItem[] = [
     stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "OpenAI Structured Outputs"],
     demoUrl: "https://orthocode.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/autocode",
-    casePath: null,
+    casePath: "/work/orthocode-ai",
   },
   {
     slug: "tandem",
@@ -100,7 +100,7 @@ export const work: readonly WorkItem[] = [
     demoUrl: "https://tandem.ankitkapoor.me",
     delivery: "download",
     repositoryUrl: "https://github.com/ankitkapooor/tandem",
-    casePath: null,
+    casePath: "/work/tandem",
   },
   {
     slug: "narrative-vs-numbers",
@@ -124,7 +124,7 @@ export const work: readonly WorkItem[] = [
     stack: ["React", "TypeScript", "Recharts", "MusicBrainz", "Last.fm", "YouTube API"],
     demoUrl: "https://catalog.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/catalog-underwriter",
-    casePath: null,
+    casePath: "/work/catalog-underwriter",
   },
   {
     slug: "bill-buster",
@@ -136,7 +136,7 @@ export const work: readonly WorkItem[] = [
     stack: ["JavaScript", "PDF.js", "pdf-lib", "CMS NCCI & MUE", "Cloudflare Workers"],
     demoUrl: "https://billbuster.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/bill-buster",
-    casePath: null,
+    casePath: "/work/bill-buster",
   },
   {
     slug: "the-moat-test",
@@ -184,7 +184,7 @@ export const work: readonly WorkItem[] = [
     stack: ["Python", "NumPy", "SciPy sparse", "scikit-learn", "Next.js"],
     demoUrl: "https://flycast.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/Flycast",
-    casePath: null,
+    casePath: "/work/flycast",
   },
   {
     slug: "ideology-inventory",
@@ -196,7 +196,7 @@ export const work: readonly WorkItem[] = [
     stack: ["TypeScript", "Vite", "Cloudflare D1", "R (IRT)"],
     demoUrl: "https://polskew.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/pol-skew",
-    casePath: null,
+    casePath: "/work/ideology-inventory",
   },
   {
     slug: "wordle-solver",
@@ -208,7 +208,7 @@ export const work: readonly WorkItem[] = [
     stack: ["JavaScript", "Python", "Cloudflare Workers"],
     demoUrl: "https://wordle.ankitkapoor.me",
     repositoryUrl: "https://github.com/ankitkapooor/WordleSolver",
-    casePath: null,
+    casePath: "/work/wordle-solver",
   },
 ];
 

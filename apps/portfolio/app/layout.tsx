@@ -1,3 +1,4 @@
+import { Signals } from "@/components/signals";
 import type { Metadata } from "next";
 import { Chivo } from "next/font/google";
 import localFont from "next/font/local";
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     ? { metadataBase: new URL(siteOrigin), alternates: { canonical: "/" } }
     : {}),
   title: {
-    default: siteName,
+    default: "Ankit Kapoor — AI Strategy, Product & Machine Learning | USC Marshall MBA",
     template: `%s — ${profile.name}`,
   },
   description: siteDescription,
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skipLink" href="#main">
           Skip to main content
         </a>
-        <SiteHeader />
+        <Signals /><SiteHeader />
         {children}
         <SiteFooter />
       </body>

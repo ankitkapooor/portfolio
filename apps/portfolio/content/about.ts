@@ -11,9 +11,9 @@ export const headline = {
 
 /** Three proof points for the hero, each traceable to an experience bullet. */
 export const highlights = [
-  { value: "15", label: "person gen-AI team built from scratch" },
+  { value: "15", label: "engineers recruited and led" },
   { value: "10×", label: "faster medical coding per chart" },
-  { value: "91%", label: "CPT test accuracy on surgical charts" },
+  { value: "91%", label: "CPT test accuracy on surgical charts (peak)" },
 ] as const;
 
 export const intro = [

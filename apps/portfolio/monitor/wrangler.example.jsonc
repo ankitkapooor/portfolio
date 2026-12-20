@@ -1,0 +1,7 @@
+{
+  "name":"portfolio-health",
+  "main":"index.ts",
+  "compatibility_date":"2026-01-01",
+  "triggers":{"crons":["*/15 * * * *"]},
+  "kv_namespaces":[{"binding":"STATUS","id":"REPLACE_WITH_STATUS_NAMESPACE_ID"}]
+}

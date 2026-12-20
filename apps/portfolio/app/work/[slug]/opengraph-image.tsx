@@ -1,4 +1,4 @@
-import { getProject, projects } from "@/content/projects";
+import { work } from "@/content/work";
 import { ogSize, signatureCard } from "@/lib/og-card";
 
 export const size = ogSize;
@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return work.map((project) => ({ slug: project.slug }));
 }
 
 export const alt = "Ankit Kapoor's handwritten signature, with the project name written below it.";
@@ -20,5 +20,5 @@ export default async function Image({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return signatureCard({ caption: getProject(slug)?.title });
+  return signatureCard({ caption: work.find(w=>w.slug===slug)?.title });
 }
