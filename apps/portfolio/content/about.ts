@@ -1,8 +1,5 @@
-/**
- * About content, taken from the owner's résumé (October 2026). Every figure
- * here is the owner's own claim from that document; nothing is estimated.
- * The phone number on the résumé is deliberately not published.
- */
+// Source: Ankit Kapoor Resume v2. Keep the phone number in the PDF only.
+export const letterboxd = "https://boxd.it/7A8q3";
 
 export const headline = {
   role: "MBA candidate, USC Marshall · Former ML Team Lead",
@@ -11,14 +8,14 @@ export const headline = {
 
 /** Three proof points for the hero, each traceable to an experience bullet. */
 export const highlights = [
-  { value: "15", label: "person gen-AI team built from scratch" },
+  { value: "15", label: "people on the AI team I built" },
   { value: "10×", label: "faster medical coding per chart" },
-  { value: "91%", label: "CPT test accuracy on surgical charts" },
+  { value: "91%", label: "peak CPT accuracy on ~500 test charts" },
 ] as const;
 
 export const intro = [
-  "I spent three years building AI for U.S. healthcare revenue cycle, first as a machine learning engineer and then leading the team. The decisions that mattered most weren't about models. They were about which charts to automate, which client problem to solve first, and what the product had to prove before anyone would trust it.",
-  "That's why I'm doing an MBA at USC Marshall, and it's what the projects on this site are for: working products that pair the engineering with the strategy behind it, built on real public data with the assumptions in the open.",
+  "At Ascent, I went from building models to making the call on whether they were ready for a hospital to use. One of my first choices was where to start. Radiology charts were easier, but we could help more of the operation by tackling surgery.",
+  "Now I’m studying strategy at USC Marshall. As AVP of Technology for the Marshall Graduate Student Association, I help fellow MBAs learn to use AI and work with the administration to improve student life.",
 ];
 
 export type Role = {
@@ -38,10 +35,11 @@ export const experience: readonly Role[] = [
     place: "Nagpur, India",
     context: "Medical coding and revenue-cycle services for U.S. providers",
     points: [
-      "Built and managed a 15-person generative AI team from scratch, partnering with HR on hiring, to deliver a portfolio of concurrent healthcare revenue-cycle products.",
-      "Cut coding time per chart 10× at up to 91% CPT test accuracy by focusing the auto-coding product on orthopedic and urology surgery charts over easier radiology charts, for their larger implementation scope.",
-      "Shipped a Clinical Documentation Improvement product for U.S. hospitals that checked chart completeness against payer documentation requirements and flagged errors likely to trigger claim denials.",
-      "Turned workflow bottlenecks into product requirements with medical-coding, operations, and client teams.",
+      "Built a 15-person generative AI team with HR. Worked with coders, operations staff and clients to decide what to build and when it was ready to deploy.",
+      "Cut coding time per chart tenfold for orthopedic and urology surgery. CPT accuracy reached 91% on a test set of about 500 charts.",
+      "Rolled out automated coding to four U.S. providers processing about 200 charts a day in total.",
+      "Shipped a clinical documentation tool that flagged gaps in hospital charts that could lead insurers to deny claims.",
+      "Pitched an internal knowledge search tool to the CTO. Led six engineers and a project manager to ship it in under 10 days, cutting time spent on knowledge-transfer calls by about 30%.",
     ],
   },
   {
@@ -50,8 +48,8 @@ export const experience: readonly Role[] = [
     org: "Bradsol",
     place: "Hyderabad, India",
     points: [
-      "Led a four-person team that turned client requirements into an HR conversational-AI chatbot built on Kore.ai.",
-      "Proposed generative-AI synthetic training data, which was adopted to improve the chatbot's free-form conversation.",
+      "Designed three Kore.ai chatbots covering 8 to 50 intents each. Led the four-person team that built the HR services chatbot.",
+      "Built a pipeline that generated about 50 paraphrases per training question. The team adopted it for fine-tuning, saving each contributor about four hours a week.",
     ],
   },
 ];
@@ -66,7 +64,7 @@ export const education = [
   {
     school: "Birla Institute of Technology & Science, Pilani — Dubai",
     degree: "Bachelor of Engineering (Hons.)",
-    period: "2022",
+    period: "Sep 2022",
     detail: "Computer Science",
   },
 ] as const;
@@ -86,7 +84,7 @@ export const skills = [
   },
   {
     label: "Technical & AI",
-    items: ["Python", "SQL", "PostgreSQL", "FastAPI", "Docker", "OpenAI API", "AWS Bedrock", "NLP"],
+    items: ["Python", "SQL", "PostgreSQL", "Excel", "FastAPI", "Docker", "OpenAI API", "AWS Bedrock", "NLP"],
   },
   {
     label: "Agentic tools",

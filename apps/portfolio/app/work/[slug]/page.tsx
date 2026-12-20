@@ -1,3 +1,8 @@
+import {Schema} from "@/components/schema";
+import {work} from "@/content/work";
+import {Brief} from "@/components/brief";
+import {Lab} from "@/components/lab";
+import {briefs,questions} from "@/content/decisions";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,7 +22,7 @@ import {
 import styles from "./page.module.css";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return work.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -25,7 +30,10 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return {};
+  if (!project) {
+    const item=work.find(w=>w.slug===slug);
+    return item?{title:item.title,description:item.tagline,alternates:{canonical:"/work/"+slug},openGraph:{title:item.title,description:item.tagline}}:{};
+  }
 
   return {
     title: `${project.title} — ${project.question}`,
@@ -79,7 +87,11 @@ function formatDate(iso: string): string {
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  if (!project) {
+    const item=work.find(w=>w.slug===slug);
+    if(!item) notFound();
+    return <Brief item={item}/>;
+  }
 
   const others: Project[] = projects.filter((item) => item.slug !== slug);
 
@@ -91,6 +103,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         { "--page-accent": `var(${project.accentVar})` } as CSSProperties
       }
     >
+      <Schema slug={slug}/>
       {/* ---- Header ------------------------------------------------- */}
       <header className={`container grid ${styles.header}`}>
         <div className={styles.headerBody}>
@@ -104,9 +117,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <Hand text={project.title} draw="view" delay={0.2} />
           </h1>
           <p className={styles.question}>
-            <Hand text={project.question} draw="view" delay={1.2} />
+            <Hand text={questions[slug]??project.question} draw="view" delay={1.2} />
           </p>
-          <p className={styles.purpose}>{project.purpose}</p>
+          <p className={styles.purpose}>{briefs[slug]?.bet??project.purpose}</p>
+          <Lab slug={slug}/>
 
           <div className={styles.metaBlock}>
             <ProjectStatus project={project} withNote />

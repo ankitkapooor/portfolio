@@ -1,0 +1,13 @@
+.card {background:#fff7e6;color:#152956;box-shadow:0 9px 24px #271a0012;transform:rotate(-1.5deg);border:1px solid #15162a29;padding:9px;border-radius:3px;min-width:0;}
+.sky {width:100%;height:auto}
+.places {display:grid;grid-template-columns:1fr 1fr 1.12fr;background:#152956}
+.places button {border:0;background:transparent;color:#fff7e6;min-height:45px;padding:3px 0 6px;cursor:pointer;font:clamp(16px,2.1vw,25px)/1 var(--family-hand)}
+.places button[aria-pressed=true] {color:#ffb197;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.places button:focus-visible {outline-color:#fff;outline-offset:-4px}
+.places button:hover {background:#ffffff16}
+.card p {padding:17px 16px 12px;line-height:1.45;font-size:clamp(15px,1.3vw,18px);min-height:6.1em;}
+@media(max-width:600px){
+  .card {padding:5px;transform:rotate(-1deg)}
+  .places button {font-size:clamp(14px,4.2vw,20px)}
+  .card p {padding:12px 10px 9px;font-size:15px}
+}

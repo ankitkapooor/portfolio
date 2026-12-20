@@ -43,9 +43,13 @@ export type NavItem = {
   href: string;
 };
 
-/** Primary navigation: three anchors on the homepage, reachable from any route. */
+/** Primary navigation: links on the homepage, reachable from any route. */
 export const primaryNav: readonly NavItem[] = [
   { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Thinking", href: "/thinking" },
+  { label: "Alter Ego", href: "/alter-ego" },
+  { label: "Résumé", href: "/resume" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -55,4 +59,4 @@ export const footerNav: readonly NavItem[] = [
 ] as const;
 
 /** Routes the sitemap should list. Project routes are appended from content. */
-export const staticRoutes = ["/", "/method"] as const;
+export const staticRoutes = ["/", "/method", "/personal", "/alter-ego", "/resume", "/thinking"] as const;

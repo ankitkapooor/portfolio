@@ -7,65 +7,63 @@
 /* ---- Hero ------------------------------------------------------------- */
 
 .hero {
-  position: relative;
-  display: grid;
-  gap: var(--space-8);
-  align-items: center;
-  padding-block: var(--space-8) var(--space-9);
+  display:grid;
+  gap:clamp(32px,6vw,96px);
+  padding-block:clamp(40px,6vw,96px);
+  align-items:center;
 }
-
-@media (min-width: 1100px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    min-height: calc(100svh - var(--header-height));
-    padding-block: var(--space-8);
-  }
+.heroText {min-width:0}
+.kicker,.available {
+  color:var(--muted-ink);
+  font-size:14px;
+  line-height:1.4;
 }
-
-.name {
-  /* Set in the handwriting font, which runs wide (~5.3em for the name). */
-  font-size: clamp(52px, 7.6vw, 112px);
-  font-weight: 400;
-  line-height: 1;
+.kicker {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:600 clamp(10px,.88vw,13px)/1.4 var(--family-mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
 }
-
-.pitchHand {
-  display: inline-block;
-  margin-top: 0.1em;
-  font-size: 1.1em;
-  color: var(--ink);
+.kicker span {font-size:24px;line-height:1;color:#e5542f}
+.name,.firstQuestion h2 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(64px,7.35vw,116px);
+  letter-spacing:-.071em;
+  line-height:1;
+  margin:18px 0 21px;
 }
-
-/* A section title written entirely by hand. */
-.handTitle {
-  font-size: clamp(40px, 5.4vw, 80px);
-  font-weight: 400;
-  line-height: 1.1;
+.name em, .firstQuestion em {
+  color:var(--accent);
+  font:400 .9em/1.12 var(--family-hand);
+  letter-spacing:0;
 }
-
-/* A handwritten phrase inside a typeset title. */
-.titleHand {
-  display: inline-block;
-  font-size: 0.95em;
-  font-weight: 400;
+.name {font-size:clamp(56px,6.4vw,100px)}
+.sectionTitle :global(.hand) {color:var(--accent);line-height:1.2}
+.pitch {font-size:clamp(23px,2.03vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:500}
+.pitch span {font:1.06em/1 var(--family-hand);color:var(--accent);letter-spacing:0;white-space:nowrap}
+.heroRole,.firstQuestion > div:first-child > p:last-child {margin-top:18px;max-width:48ch;font-size:clamp(17px,1.32vw,21px);line-height:1.5}
+.available {margin-top:14px}
+.firstQuestion {
+  display:grid;gap:6%;align-items:center;
+  padding-block:clamp(36px,6vw,88px);
+  margin-bottom:clamp(56px,7vw,104px);
+  border-block:1px solid var(--rule);
 }
-
-.pitch {
-  margin-top: var(--space-5);
-  max-width: 26ch;
-  font-size: clamp(20px, 2vw, 30px);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.firstQuestion h2 {font-size:clamp(52px,5.6vw,88px);max-width:11ch;line-height:.98}
+@media(min-width:900px){
+  .hero,.firstQuestion {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
-
-.heroRole {
-  margin-top: var(--space-4);
-  font-size: var(--type-body);
-  color: var(--ink);
+@media(max-width:899px){
+  .hero,.firstQuestion {max-width:610px;margin-inline:auto;gap:28px}
+  .firstQuestion {margin-bottom:48px;gap:14px}
+  .firstQuestion > div:first-child > p:last-child {display:none}
+  .firstQuestion h2 {margin:12px 0 0;max-width:15ch}
 }
-
+.titleHand {display:inline-block;font-weight:400;font-size:.95em}
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -124,7 +122,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
   max-width: 560px;
-  margin-top: var(--space-8);
+  margin-top: 0;
 }
 
 .stats div {
@@ -156,86 +154,14 @@
   color: var(--muted-ink);
 }
 
-/* Collage of three live screenshots, fanned. */
-.collage {
-  position: relative;
-  aspect-ratio: 16 / 12.5;
-  width: 100%;
-  max-width: 720px;
-  justify-self: center;
-}
-
-.collageShot {
-  --n: 0;
-
-  position: absolute;
-  width: 80%;
-  border: var(--border-width) solid var(--rule);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.6);
-  left: calc(var(--n) * 10%);
-  top: calc(var(--n) * 18%);
-  z-index: calc(3 - var(--n));
-  transform: rotate(calc(-2.5deg + var(--n) * 2.5deg));
-}
-
-.collageBar {
-  display: flex;
-  gap: 5px;
-  height: 22px;
-  align-items: center;
-  padding: 0 10px;
-  border-bottom: var(--border-width) solid var(--rule);
-  background: var(--raised);
-}
-
-.collageBar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--rule);
-}
-
-.collageShot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-}
-
-@media (max-width: 1099px) {
-  .collage {
-    max-width: 560px;
-  }
-}
-
-/* On phones the demos appear a scroll later, in the swipe deck. */
-@media (max-width: 699px) {
-  .collage {
-    display: none;
-  }
-
-
-  .hero {
-    padding-bottom: var(--space-6);
-  }
-
-  .stats {
-    gap: var(--space-3);
-  }
-}
-
 /* ---- Sections --------------------------------------------------------- */
 
 .section {
-  padding-top: calc(var(--section-gap) * 1.1);
+  padding-top: 0;
 }
 
 .sectionHead {
+  padding-top:var(--space-9);
   max-width: 900px;
   margin-bottom: var(--space-8);
 }
@@ -312,9 +238,8 @@
 
 .blockTitle {
   margin: var(--space-9) 0 var(--space-5);
-  font-size: clamp(24px, 2vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font: 400 clamp(26px,2.5vw,36px)/1.2 var(--family-hand);
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -474,7 +399,7 @@
 /* ---- Contact ---------------------------------------------------------- */
 
 .contact {
-  margin-top: calc(var(--section-gap) * 1.2);
+  margin-top: calc(var(--section-gap) * 0.8);
   padding-block: var(--space-9) var(--space-10);
 }
 
@@ -552,30 +477,6 @@
 
 /* ---- Motion ----------------------------------------------------------- */
 
-@keyframes home-enter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-deal {
-  from {
-    opacity: 0;
-    transform: translate(60px, 80px) rotate(10deg) scale(0.92);
-  }
-}
-
-@keyframes home-float {
-  50% {
-    translate: 0 -12px;
-  }
-}
-
 @keyframes home-rise {
   from {
     opacity: 0;
@@ -588,21 +489,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .heroText > * {
-    animation: home-enter 900ms cubic-bezier(0.16, 0.8, 0.24, 1) both;
-  }
-  .heroText > :nth-child(2) { animation-delay: 70ms; }
-  .heroText > :nth-child(3) { animation-delay: 150ms; }
-  .heroText > :nth-child(4) { animation-delay: 230ms; }
-  .heroText > :nth-child(5) { animation-delay: 310ms; }
-  .heroText > :nth-child(6) { animation-delay: 360ms; }
-
-  .collageShot {
-    animation:
-      home-deal 1200ms cubic-bezier(0.16, 0.8, 0.24, 1) calc(250ms + var(--n) * 150ms) both,
-      home-float 8s ease-in-out calc(1.5s + var(--n) * 1s) infinite;
-  }
-
   @supports (animation-timeline: view()) {
     .sectionHead,
     .role,
@@ -651,3 +537,24 @@
     font-size: min(20px, 5.3vw);
   }
 }
+
+.stats a { color:inherit; text-decoration:none; }
+.stats a:hover { color:var(--accent); }
+
+
+.statsNote {margin-bottom:32px}
+@media(max-width:600px){
+  .hero {padding-block:28px 36px;gap:25px;}
+  .name {font-size:clamp(40px,12.8vw,74px);margin:12px 0 15px;}
+  .pitch {font-size:clamp(20px,5.7vw,28px)}
+  .heroRole {font-size:16px;line-height:1.44;margin-top:14px;}
+  .heroActions {margin-top:18px;gap:12px;font-size:14px}
+  .ctaPrimary,.ctaLink {font-size:14px}
+  .ctaPrimary {min-height:44px;padding-inline:15px;}
+  .available {font-size:13px;margin-top:10px}
+  .stats {gap:12px}
+  .firstQuestion h2 {font-size:clamp(40px,12vw,60px)}
+  .firstQuestion > div:first-child > p:last-child {font-size:16px}
+  .sectionTitle {font-size:clamp(34px,9vw,46px)}
+}
+@media(max-width:360px){.heroActions {gap:9px}.ctaPrimary,.ctaLink {font-size:13px}.ctaPrimary {padding-inline:11px}}
