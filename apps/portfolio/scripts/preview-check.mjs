@@ -9,12 +9,15 @@ try{
   for(const width of [360,768,1440]){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
     await page.goto(origin);
+    await page.getByRole("button",{name:"Buy",exact:true}).click();
+    await page.getByText("$800,000",{exact:true}).waitFor();
+    await page.getByRole("slider").press("Home");
+    await page.getByText("$1,200,000",{exact:true}).waitFor();
     await page.getByRole("link",{name:/Explore my work/}).click();
     assert.equal(await page.locator(".akFeature").count(),4);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:"work-"+width+".png"});
-    await page.getByRole("button",{name:"Procedure",exact:true}).click();
-    await page.getByText(/Procedure evidence located/).waitFor();
+
     const search=page.getByRole("searchbox");
     await search.fill("ValueLens");
     assert.equal(await page.locator("#library .akLine").count(),1);

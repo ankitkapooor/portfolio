@@ -1,7 +1,7 @@
 import {Schema} from "@/components/schema";
-import type { CSSProperties } from "react";
+import { RecordSleeve } from "./record";
 import { profile } from "@/content/profile";
-import { workImage } from "@/content/work";
+
 import {
   education,
   experience,
@@ -23,7 +23,7 @@ import styles from "@/app/page.module.css";
 
 const email = profile.verifiedLinks.find((link) => link.href.startsWith("mailto:"));
 const socials = profile.verifiedLinks.filter((link) => !link.href.startsWith("mailto:"));
-const heroShots = ["market-entry-war-room", "valuelens", "orthocode-ai"];
+
 
 export function Home({audience}:{audience?:Audience}) {
   return (
@@ -36,9 +36,9 @@ export function Home({audience}:{audience?:Audience}) {
             <Hand text={profile.name} />
           </h1>
           <p className={styles.pitch}>
-            I build AI products and figure out which ones are worth building.
+            I build things to settle arguments.
           </p>
-          <p className={styles.heroRole}>I led a 15-person team building healthcare AI. Now I’m studying how technology changes the economics of a business at USC Marshall.</p>
+          <p className={styles.heroRole}>I led a team of 15 building healthcare AI. Now I’m an MBA student at USC Marshall. I also built a tool for a question that comes up every time an artist sells their catalog. Did they get a good deal?</p>
           <p className="akStatus">Los Angeles · MBA ’28 · Exploring Summer 2027 roles in {audience?audiences[audience][0]:"AI strategy and product"}</p>
           <div className={styles.heroActions}>
             <a className={styles.ctaPrimary} href="#work">
@@ -50,13 +50,43 @@ export function Home({audience}:{audience?:Audience}) {
                 Get in touch
               </a>
             ) : null}
-            {socials.map((link) => (
-              <a key={link.href} className={styles.ctaLink} href={link.href} rel="me noopener" target="_blank">
-                {link.label} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
           </div>
+        </div>
+        <RecordSleeve/>
+      </section>
 
+      {/* ---- Work -------------------------------------------------------- */}
+      <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
+        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":"Other questions I’ve chased"}</h2>
+        <Featured audience={audience}/>
+        <div className="akDetour">
+          <div><span className="hand">A small detour</span>
+            <h3>Can a fruit fly predict the future?</h3>
+            <p>I used the wiring of 166,691 neurons in a fruit fly’s nervous system to see whether it could forecast a time series.</p>
+            <Link href="/work/flycast">Look inside FlyCast →</Link>
+          </div>
+          <div><span className="hand">Off the clock</span>
+            <h3>My first book came out when I was fourteen.</h3>
+            <p>It was science fiction. These days I write poems and defend my position that Arrival beats Interstellar.</p>
+            <Link href="/personal">More about me →</Link>
+          </div>
+        </div>
+        <Directory/>
+      </section>
+
+      {/* ---- About ------------------------------------------------------- */}
+      <section id="about" className={`container ${styles.section}`} aria-labelledby="about-heading">
+        <div className={styles.sectionHead}>
+          <h2 id="about-heading" className={styles.sectionTitle}>
+            Before Marshall,{" "}
+            <span className={styles.titleHand}>
+              <Hand text="I built healthcare AI." draw="view" />
+            </span>
+          </h2>
+        </div>
+
+        <div className={styles.about}>
+          <aside className={styles.aboutSide}>
           <dl className={styles.stats}>
             {highlights.map((item) => (
               <div key={item.label}>
@@ -66,42 +96,8 @@ export function Home({audience}:{audience?:Audience}) {
             ))}
           </dl>
           <p className={styles.statsNote}>At Ascent Business Solutions, building AI for U.S. medical coding.</p>
-        </div>
 
-        <div className={styles.collage} aria-hidden="true">
-          {heroShots.map((slug, index) => (
-            <span key={slug} className={styles.collageShot} style={{ "--n": index } as CSSProperties}>
-              <span className={styles.collageBar}>
-                <i />
-                <i />
-                <i />
-              </span>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized JPEGs */}
-              <img src={workImage(slug)} alt="" width={1200} height={750} />
-            </span>
-          ))}
-        </div>
-      </section>
 
-      {/* ---- Work -------------------------------------------------------- */}
-      <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
-        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":"Selected work"}</h2>
-        <Featured audience={audience}/>
-      </section>
-
-      {/* ---- About ------------------------------------------------------- */}
-      <section id="about" className={`container ${styles.section}`} aria-labelledby="about-heading">
-        <div className={styles.sectionHead}>
-          <h2 id="about-heading" className={styles.sectionTitle}>
-            Engineer first.{" "}
-            <span className={styles.titleHand}>
-              <Hand text="Strategist by training." draw="view" />
-            </span>
-          </h2>
-        </div>
-
-        <div className={styles.about}>
-          <aside className={styles.aboutSide}>
             {intro.map((paragraph, index) => (
               <p key={paragraph} className={index === 0 ? styles.aboutLead : styles.aboutText}>
                 {paragraph}
@@ -195,7 +191,7 @@ export function Home({audience}:{audience?:Audience}) {
 
       {/* ---- Contact ----------------------------------------------------- */}
       <div className="container">
-        <Directory/>
+
         <section className="akBlock" id="thinking"><h2>Thinking</h2>
           {notes.map(([title,,,slug])=><Link className="akLine" key={slug} href={"/thinking#"+slug}>{title} →</Link>)}
         </section>

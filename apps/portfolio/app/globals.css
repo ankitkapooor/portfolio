@@ -280,8 +280,25 @@ pre, code, kbd, samp { font-family: var(--family-code); }
 .akRow input { cursor:text; }
 .akFilters a:hover, .akRow button:hover { border-color:var(--accent); }
 .akFilters a[aria-current], .akRow button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
-.akGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; }
-.akFeature { border-top:1px solid var(--rule); padding-top:20px; min-width:0; }
+.akGrid {margin-block:36px;}
+.akFeature { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6%;border-top:1px solid var(--rule);padding:clamp(24px,4vw,56px) 0;}
+.akFeature:nth-child(even) .akIntro {order:2}
+.akIntro > * {margin-bottom:18px}
+.akIntro small {letter-spacing:.04em}
+.akIntro .akRow {gap:10px 16px}
+.akFeature > a {display:block;overflow:hidden;border-radius:12px;}
+.akFeature img {transition:transform .35s ease}
+@media(prefers-reduced-motion:no-preference){.akFeature > a:hover img {transform:scale(1.04)}}
+.akDetour {display:grid;grid-template-columns:1fr 1fr;gap:6%;background:var(--accent-soft);padding:clamp(24px,4vw,56px);margin-top:56px;}
+.akDetour .hand {color:var(--accent);font-size:28px}
+.akDetour h3 {margin-block:16px;font-size:clamp(24px,2.6vw,38px)}
+.akDetour p {margin-bottom:16px}
+@media(max-width:780px){
+  .akFeature,.akDetour {grid-template-columns:minmax(0,1fr);gap:16px}
+  .akDetour {gap:40px;}
+  .akFeature:nth-child(even) .akIntro {order:0}
+  .akFeature .akIntro {margin:0}
+}
 .akFeature h3 {font-size:clamp(1.6rem,2.5vw,2.4rem); margin-top:8px;}
 .akFeature h3 a, .akLine { text-decoration:none; color:var(--ink); }
 .akFeature h3 a:hover, .akLine:hover strong { color:var(--accent); }

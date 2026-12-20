@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import {work, workCategories, workImage, type WorkItem} from "@/content/work";
 import {audiences, experiments, selected, briefs, type Audience} from "@/content/decisions";
-import {Lab} from "./lab";
+const hooks: Record<string,string> = {
+  "orthocode-ai":"At work, I had to choose between easier radiology charts and the bigger opportunity in surgery. We went with surgery.",
+  "market-entry-war-room":"Austin edged out Raleigh in my gym expansion model. Then I looked at what the model couldn’t see.",
+  "exception-engine":"Give an AI a passenger’s delayed flight claim. When should it hand the case to a person?",
+  valuelens:"Start with a stock price and work backwards to find out what the market believes about a company."
+};
 
 export function Actions({item}:{item:WorkItem}){
   return <div className="akRow">
@@ -15,26 +20,32 @@ export function Actions({item}:{item:WorkItem}){
 export function Featured({audience}:{audience?:Audience}){
   const picks=audience?audiences[audience].slice(1):selected;
   return <>
+    <div className="akGrid">{picks.map(slug=>{
+      const item=work.find(w=>w.slug===slug)!;
+      return <article key={slug} className="akFeature">
+        <div className="akIntro">
+        <small>{item.title}　/　{item.category}</small>
+        <h3><Link href={"/work/"+slug}>{briefs[slug]?.question??item.title}</Link></h3>
+        <p>{hooks[slug]??item.tagline}</p>
+        <div className="akRow"><Link href={"/work/"+slug}>See {item.title} →</Link><Actions item={item}/></div>
+        </div>
+        <Link href={"/work/"+slug} aria-label={"View "+item.title}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={workImage(slug)} alt={item.title+" interface"} loading="lazy" width="1200" height="750"/>
+        </Link>
+
+      </article>;
+    })}</div>
     <nav aria-label="Choose a professional focus" className="akRow akFilters">
       <Link href="/#work" aria-current={!audience?"page":undefined}>Highlights</Link>
       {Object.entries(audiences).map(([key,[title]])=><Link key={key} data-event="audience_select" aria-current={audience===key?"page":undefined} href={"/"+key+"#work"}>{title}</Link>)}
-      <a href="#library">All {work.length} ↓</a>
+      <a href="#library">Browse library ↓</a>
     </nav>
-    <div className="akGrid">{picks.map((slug,i)=>{
-      const item=work.find(w=>w.slug===slug)!;
-      return <article key={slug} className="akFeature">
-        <small>0{i+1}　/　{item.category}</small>
-        <h3><Link href={"/work/"+slug}>{item.title}</Link></h3>
-        <p>{briefs[slug]?.question??item.tagline}</p>
-        <div className="akRow"><Link href={"/work/"+slug}>Explore project →</Link><Actions item={item}/></div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={workImage(slug)} alt={item.title+" interface"} loading="lazy" width="1200" height="750"/>
-        <Lab slug={slug}/>
-      </article>;
-    })}</div>
+
   </>;
 }
 export function Directory(){
+  const [expanded,setExpanded]=useState(false);
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState("All");
   const matches=work.filter(w=>(category==="All"||w.category===category||(category==="Experiments"&&experiments.includes(w.slug)))&&
@@ -46,11 +57,12 @@ export function Directory(){
       <select aria-label="Category" value={category} onChange={e=>setCategory(e.target.value)}>
         {["All",...workCategories,"Experiments"].map(c=><option key={c}>{c}</option>)}
       </select>
-      <span role="status">{matches.length} of {work.length}</span>
+      <span role="status">{!expanded&&!query&&category==="All"?"3 shown":matches.length+" matches"} · {work.length} total</span>
       <button onClick={()=>{setQuery("");setCategory("All")}}>Reset</button>
     </div>
-    {matches.map(item=><Link key={item.slug} href={"/work/"+item.slug} className="akLine">
+    {(expanded||query||category!=="All"?matches:matches.filter(w=>!selected.includes(w.slug)).slice(0,3)).map(item=><Link key={item.slug} href={"/work/"+item.slug} className="akLine">
       <strong>{item.title}</strong><span>{item.tagline}</span><span aria-hidden="true">↗</span>
     </Link>)}
+    {!query && category==="All" && <div className="akRow"><button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Show fewer":"Show all "+work.length+" projects ↓"}</button></div>}
   </section>;
 }
