@@ -50,9 +50,9 @@ export function Home({audience}:{audience?:Audience}) {
       <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
         <div className={styles.firstQuestion}>
           <div>
-            <p className={styles.kicker}>Music &amp; finance　/　Catalog Underwriter</p>
+            <p className={styles.kicker}>Five questions　/　Your call</p>
             <h2>I build things to <em>settle arguments.</em></h2>
-            <p>When an artist sells their catalog, I always wonder who got the better deal. Try buying one song and see what happens when listeners move on.</p>
+            <p>Would you buy a song, open a café or hire the less accurate AI? Here are five decisions from my projects. Try one.</p>
           </div>
           <RecordSleeve/>
         </div>

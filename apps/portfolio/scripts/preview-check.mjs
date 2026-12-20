@@ -21,6 +21,13 @@ try{
     await page.getByText("$800,000",{exact:true}).waitFor();
     await page.getByRole("slider").press("Home");
     await page.getByText("$1,200,000",{exact:true}).waitFor();
+    for(const [topic,choice,result] of [["Words","SNARL","100%"],["AI","91% accurate","91% wins"],["Café","Station","Station wins"],["Bill","Imaging · $420","You spotted it."]]){
+      await page.getByRole("button",{name:topic,exact:true}).click();
+      await page.getByRole("button",{name:choice,exact:true}).click();
+      await page.getByText(result,{exact:true}).waitFor();
+    }
+    await page.getByRole("button",{name:"Music",exact:true}).click();
+    await page.getByText("$1,200,000",{exact:true}).waitFor();
     await page.getByRole("link",{name:/Explore my work/}).click();
     assert.equal(await page.locator(".akFeature").count(),4);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

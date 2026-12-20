@@ -54,7 +54,7 @@
   transform:rotate(-8deg); text-shadow:1px 1px 4px #0005;
 }
 .story { padding:clamp(20px,2.4vw,34px); }
-.story h2 {font-size:clamp(26px,2.65vw,40px);line-height:1.04;letter-spacing:-.04em;max-width:20ch}
+.story h3 {font-size:clamp(26px,2.65vw,40px);line-height:1.04;letter-spacing:-.04em;max-width:20ch}
 .story p { margin-top:14px; font-size:16px; line-height:1.45; }
 .story a { color:#183aa4; }
 .story small {font-size:13px;display:block;margin-top:14px;color:#555044}
@@ -81,4 +81,31 @@
   .vinyl {width:62%;right:-2%;top:-58%}
   .stamp {font-size:9px}
   .story p {font-size:15px}
+}
+
+.deck {width:100%;max-width:560px;min-width:0;justify-self:center;scroll-margin-top:20px}
+.topics {display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.topics button {border:0;border-bottom:3px solid transparent;background:none;min-height:44px;cursor:pointer;color:var(--muted-ink);padding:0 2px;font-size:clamp(14px,1.2vw,17px)}
+.topics button[aria-pressed=true], .topics button:hover {color:var(--accent);border-color:currentColor;font-weight:700}
+.illustration svg {width:100%;height:auto}
+.sleeve {touch-action:pan-y pinch-zoom}
+.sleeve input {touch-action:pan-y}
+.story h3 {max-width:none;text-wrap:balance}
+.story small {margin:0 0 3px;font-size:12px}
+.foot {border-top:1px dashed #aaa392;padding-top:10px;font-size:14px;line-height:1.25}
+.foot button {flex-shrink:0;min-height:44px;font-weight:600;text-decoration:none;color:#183aa4}
+.foot button:hover {text-decoration:underline}
+.choice button {line-height:1.2;font-size:16px;padding-inline:5px}
+.answer {margin-top:10px;border:0}
+.answer strong {font-size:clamp(24px,2vw,32px)}
+.answer p {margin-top:8px}
+.answer select {padding:7px;background:transparent;color:inherit;border-radius:6px}
+.answer blockquote {margin-top:14px;padding-left:14px;border-left:3px solid #bd4938;font:italic 17px/1.4 Georgia,serif}
+.picked {display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:6px}
+.picked button {color:#183aa4;background:none;border:0;text-decoration:underline;min-height:40px;padding:0;}
+@media(max-width:600px){
+  .story {padding:18px 16px 12px}
+  .choice {gap:8px;margin-top:14px}
+  .choice button {font-size:14px;}
+  .foot {margin-top:12px;font-size:13px}
 }

@@ -39,7 +39,7 @@
 .name em, .firstQuestion em {color:var(--accent);font-weight:400}
 .pitch {font-size:clamp(23px,2.03vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:500}
 .pitch span {font:1.06em/1 var(--family-hand);color:var(--accent);letter-spacing:0;white-space:nowrap}
-.heroRole,.firstQuestion p:last-child {margin-top:18px;max-width:48ch;font-size:clamp(17px,1.32vw,21px);line-height:1.5}
+.heroRole,.firstQuestion > div:first-child > p:last-child {margin-top:18px;max-width:48ch;font-size:clamp(17px,1.32vw,21px);line-height:1.5}
 .available {margin-top:14px}
 .firstQuestion {
   display:grid;gap:6%;align-items:center;
@@ -53,7 +53,9 @@
 }
 @media(max-width:899px){
   .hero,.firstQuestion {max-width:610px;margin-inline:auto;gap:28px}
-  .firstQuestion {margin-bottom:60px}
+  .firstQuestion {margin-bottom:48px;gap:14px}
+  .firstQuestion > div:first-child > p:last-child {display:none}
+  .firstQuestion h2 {margin:12px 0 0;max-width:15ch}
 }
 .titleHand {display:inline-block;font-weight:400;font-size:.95em}
 .heroActions {
@@ -547,7 +549,7 @@
   .available {font-size:13px;margin-top:10px}
   .stats {gap:12px}
   .firstQuestion h2 {font-size:clamp(40px,12vw,60px)}
-  .firstQuestion p:last-child {font-size:16px}
+  .firstQuestion > div:first-child > p:last-child {font-size:16px}
   .sectionTitle {font-size:clamp(34px,9vw,46px)}
 }
 @media(max-width:360px){.heroActions {gap:9px}.ctaPrimary,.ctaLink {font-size:13px}.ctaPrimary {padding-inline:11px}}

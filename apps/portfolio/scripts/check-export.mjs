@@ -1,3 +1,4 @@
+import "./check-cards.mjs";
 import {existsSync,readFileSync,statSync} from "node:fs";
 import assert from "node:assert/strict";
 import {work} from "../content/work.ts";
