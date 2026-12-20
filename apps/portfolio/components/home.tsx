@@ -1,4 +1,5 @@
 import {Schema} from "@/components/schema";
+import { Postcard } from "./postcard";
 import { RecordSleeve } from "./record";
 import { profile } from "@/content/profile";
 
@@ -32,32 +33,30 @@ export function Home({audience}:{audience?:Audience}) {
       {/* ---- Hero -------------------------------------------------------- */}
       <section className={`container ${styles.hero}`} aria-labelledby="hero-heading">
         <div className={styles.heroText}>
-          <h1 id="hero-heading" className={styles.name}>
-            <Hand text={profile.name} />
-          </h1>
-          <p className={styles.pitch}>
-            I build things to settle arguments.
-          </p>
-          <p className={styles.heroRole}>I led a team of 15 building healthcare AI. Now I’m an MBA student at USC Marshall. I also built a tool for a question that comes up every time an artist sells their catalog. Did they get a good deal?</p>
-          <p className="akStatus">Los Angeles · MBA ’28 · Exploring Summer 2027 roles in {audience?audiences[audience][0]:"AI strategy and product"}</p>
+          <p className={styles.kicker}><span aria-hidden="true">✳</span> Los Angeles · USC Marshall MBA ’28</p>
+          <h1 id="hero-heading" className={styles.name}>Ankit <em>Kapoor</em></h1>
+          <p className={styles.pitch}>Machine learning engineer,<br/>former team lead <span>and writer.</span></p>
+          <p className={styles.heroRole}>I grew up in Nagpur and studied computer science in Dubai. At Ascent, I led a 15-person AI team that made medical coding 10× faster. Now I’m pursuing my MBA in LA.</p>
           <div className={styles.heroActions}>
-            <a className={styles.ctaPrimary} href="#work">
-              Explore my work <span aria-hidden="true">↓</span>
-            </a>
+            <a className={styles.ctaPrimary} href="#work">Explore my work <span aria-hidden="true">↓</span></a>
             <Link className={styles.ctaLink} href="/resume">Résumé ↗</Link>
-            {email ? (
-              <a className={styles.ctaLink} href={email.href}>
-                Get in touch
-              </a>
-            ) : null}
+            {email && <a className={styles.ctaLink} href={email.href}>Email me</a>}
           </div>
+          <p className={styles.available}>Open to Summer 2027 {audience?audiences[audience][0]:"AI strategy and product"} internships</p>
         </div>
-        <RecordSleeve/>
+        <Postcard/>
       </section>
 
-      {/* ---- Work -------------------------------------------------------- */}
       <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
-        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":"Other questions I’ve chased"}</h2>
+        <div className={styles.firstQuestion}>
+          <div>
+            <p className={styles.kicker}>Music &amp; finance　/　Catalog Underwriter</p>
+            <h2>I build things to <em>settle arguments.</em></h2>
+            <p>When an artist sells their catalog, I always wonder who got the better deal. Try buying one song and see what happens when listeners move on.</p>
+          </div>
+          <RecordSleeve/>
+        </div>
+        <h2 className={styles.sectionTitle} id="work-heading">{audience?audiences[audience][0]+" projects":"More questions I’ve chased"}</h2>
         <Featured audience={audience}/>
         <div className="akDetour">
           <div><span className="hand">A small detour</span>
@@ -78,9 +77,9 @@ export function Home({audience}:{audience?:Audience}) {
       <section id="about" className={`container ${styles.section}`} aria-labelledby="about-heading">
         <div className={styles.sectionHead}>
           <h2 id="about-heading" className={styles.sectionTitle}>
-            Before Marshall,{" "}
+            A little more{" "}
             <span className={styles.titleHand}>
-              <Hand text="I built healthcare AI." draw="view" />
+              <Hand text="about me." draw="view" />
             </span>
           </h2>
         </div>

@@ -1,3 +1,4 @@
+import { Menu } from "./menu";
 import Link from "next/link";
 import { primaryNav } from "@/content/site";
 import { profile } from "@/content/profile";
@@ -25,7 +26,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
+          <ThemeToggle /><Menu/>
         </nav>
       </div>
     </header>

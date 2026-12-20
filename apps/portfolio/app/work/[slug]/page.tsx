@@ -2,7 +2,7 @@ import {Schema} from "@/components/schema";
 import {work} from "@/content/work";
 import {Brief} from "@/components/brief";
 import {Lab} from "@/components/lab";
-import {briefs} from "@/content/decisions";
+import {briefs,questions} from "@/content/decisions";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -117,7 +117,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <Hand text={project.title} draw="view" delay={0.2} />
           </h1>
           <p className={styles.question}>
-            <Hand text={project.question} draw="view" delay={1.2} />
+            <Hand text={questions[slug]??project.question} draw="view" delay={1.2} />
           </p>
           <p className={styles.purpose}>{briefs[slug]?.bet??project.purpose}</p>
           <Lab slug={slug}/>

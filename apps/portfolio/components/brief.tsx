@@ -1,7 +1,7 @@
 import {Schema} from "@/components/schema";
 import Link from "next/link";
 import { workImage,workVideo,type WorkItem } from "@/content/work";
-import { briefs } from "@/content/decisions";
+import { briefs,questions } from "@/content/decisions";
 import { Actions } from "./collection";
 import { Lab } from "./lab";
 
@@ -12,9 +12,10 @@ export function Brief({item}:{item:WorkItem}){
     <Link href="/#library">← Project library</Link>
     <p className="akStatus">{item.category}</p>
     <h1>{item.title}</h1>
+    <h2>{questions[item.slug]}</h2>
     <p>{item.tagline}</p>
     <Actions item={item}/>
-    {story?<><h2>{story.question}</h2><p>{story.bet}</p><Lab slug={item.slug}/></>:<p>{item.why}</p>}
+    {story?<><p>{story.bet}</p><Lab slug={item.slug}/></>:<p>{item.why}</p>}
     {item.delivery==="download"?
       /* eslint-disable-next-line @next/next/no-img-element */
       <img alt={item.title+" preview"} src={workImage(item.slug)} width="1200" height="750"/>:

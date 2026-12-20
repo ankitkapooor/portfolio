@@ -3,11 +3,11 @@ import {Availability} from "./signals";
 import Link from "next/link";
 import { useState } from "react";
 import {work, workCategories, workImage, type WorkItem} from "@/content/work";
-import {audiences, experiments, selected, briefs, type Audience} from "@/content/decisions";
+import {audiences, experiments, selected, questions, type Audience} from "@/content/decisions";
 const hooks: Record<string,string> = {
   "orthocode-ai":"At work, I had to choose between easier radiology charts and the bigger opportunity in surgery. We went with surgery.",
   "market-entry-war-room":"Austin edged out Raleigh in my gym expansion model. Then I looked at what the model couldn’t see.",
-  "exception-engine":"Give an AI a passenger’s delayed flight claim. When should it hand the case to a person?",
+  "exception-engine":"I used 600 recorded assessments to explore where policy rules end and a human needs to step in.",
   valuelens:"Start with a stock price and work backwards to find out what the market believes about a company."
 };
 
@@ -25,7 +25,7 @@ export function Featured({audience}:{audience?:Audience}){
       return <article key={slug} className="akFeature">
         <div className="akIntro">
         <small>{item.title}　/　{item.category}</small>
-        <h3><Link href={"/work/"+slug}>{briefs[slug]?.question??item.title}</Link></h3>
+        <h3><Link href={"/work/"+slug}>{questions[slug]}</Link></h3>
         <p>{hooks[slug]??item.tagline}</p>
         <div className="akRow"><Link href={"/work/"+slug}>See {item.title} →</Link><Actions item={item}/></div>
         </div>
@@ -49,11 +49,11 @@ export function Directory(){
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState("All");
   const matches=work.filter(w=>(category==="All"||w.category===category||(category==="Experiments"&&experiments.includes(w.slug)))&&
-    [w.title,w.tagline,w.category,w.why,...w.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+    [questions[w.slug],w.title,w.tagline,w.category,w.why,...w.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <section className="akBlock" id="library">
-    <h2>Project library</h2>
+    <h2>Pick a question</h2>
     <div className="akRow">
-      <input type="search" aria-label="Search projects" placeholder="Search projects or tools" value={query} onChange={e=>setQuery(e.target.value)}/>
+      <input type="search" aria-label="Search projects" placeholder="Search questions and projects" value={query} onChange={e=>setQuery(e.target.value)}/>
       <select aria-label="Category" value={category} onChange={e=>setCategory(e.target.value)}>
         {["All",...workCategories,"Experiments"].map(c=><option key={c}>{c}</option>)}
       </select>
@@ -61,7 +61,7 @@ export function Directory(){
       <button onClick={()=>{setQuery("");setCategory("All")}}>Reset</button>
     </div>
     {(expanded||query||category!=="All"?matches:matches.filter(w=>!selected.includes(w.slug)).slice(0,3)).map(item=><Link key={item.slug} href={"/work/"+item.slug} className="akLine">
-      <strong>{item.title}</strong><span>{item.tagline}</span><span aria-hidden="true">↗</span>
+      <strong>{questions[item.slug]}</strong><span>{item.title}</span><span aria-hidden="true">↗</span>
     </Link>)}
     {!query && category==="All" && <div className="akRow"><button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Show fewer":"Show all "+work.length+" projects ↓"}</button></div>}
   </section>;

@@ -9,6 +9,14 @@ try{
   for(const width of [360,768,1440]){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
     await page.goto(origin);
+    await page.getByRole("heading",{name:"Ankit Kapoor",exact:true}).waitFor();
+    await page.getByRole("button",{name:"Dubai",exact:true}).click();
+    await page.getByText(/My thesis explored/).waitFor();
+    if(width<860){
+      await page.getByText("Menu",{exact:false}).first().click();
+      await page.getByRole("link",{name:"Experience",exact:true}).waitFor();
+      await page.keyboard.press("Escape");
+    }
     await page.getByRole("button",{name:"Buy",exact:true}).click();
     await page.getByText("$800,000",{exact:true}).waitFor();
     await page.getByRole("slider").press("Home");

@@ -35,3 +35,22 @@ export const briefs: Record<string, {question:string; bet:string; design:string;
     test:"Measure incorrect automatic decisions and review volume at each threshold on independently adjudicated cases. Check calibration before treating confidence as a probability."
   }
 };
+
+// The same questions introduce the directory, feature stories and detail pages.
+export const questions: Record<string,string> = {
+  "orthocode-ai":"Why automate the harder charts first?",
+  "market-entry-war-room":"Would you sign a lease on a 0.3-point lead?",
+  "exception-engine":"Should AI decide who gets a flight refund?",
+  valuelens:"How fast must a company grow to justify its stock price?",
+  "escalation-frontier":"When is a second AI opinion worth paying for?",
+  tandem:"What happens when two coding agents disagree?",
+  "narrative-vs-numbers":"Does management spend money on the things it calls priorities?",
+  "catalog-underwriter":"How much would you pay for a song?",
+  "bill-buster":"Which charges on a hospital bill deserve a second look?",
+  "the-moat-test":"Could I build the part of a meeting assistant I actually pay for?",
+  "priced-in":"How many customers would it take to justify an AI bet?",
+  "disrupt-this-business":"Could you put your own company out of business?",
+  flycast:"Can a fruit fly predict the future?",
+  "ideology-inventory":"What does a left–right scale miss about your politics?",
+  "wordle-solver":"Which five letters rule out the most guesses?"
+};

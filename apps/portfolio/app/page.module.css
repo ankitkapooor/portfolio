@@ -7,65 +7,55 @@
 /* ---- Hero ------------------------------------------------------------- */
 
 .hero {
-  position: relative;
-  display: grid;
-  gap: var(--space-8);
-  align-items: start;
-  padding-block: clamp(24px, 4vw, 64px);
+  display:grid;
+  gap:clamp(32px,6vw,96px);
+  padding-block:clamp(40px,6vw,96px);
+  align-items:center;
 }
-
-@media (min-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-
-    padding-block: var(--space-8);
-  }
+.heroText {min-width:0}
+.kicker,.available {
+  color:var(--muted-ink);
+  font-size:14px;
+  line-height:1.4;
 }
-
-.name {
-  /* Set in the handwriting font, which runs wide (~5.3em for the name). */
-  font-size: clamp(44px, 6.6vw, 94px);
-  font-weight: 400;
-  line-height: 1;
+.kicker {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:600 clamp(10px,.88vw,13px)/1.4 var(--family-mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
 }
-
-.pitchHand {
-  display: inline-block;
-  margin-top: 0.1em;
-  font-size: 1.1em;
-  color: var(--ink);
+.kicker span {font-size:24px;line-height:1;color:#e5542f}
+.name,.firstQuestion h2 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(64px,7.35vw,116px);
+  letter-spacing:-.071em;
+  line-height:1;
+  margin:18px 0 21px;
 }
-
-/* A section title written entirely by hand. */
-.handTitle {
-  font-size: clamp(40px, 5.4vw, 80px);
-  font-weight: 400;
-  line-height: 1.1;
+.name em, .firstQuestion em {color:var(--accent);font-weight:400}
+.pitch {font-size:clamp(23px,2.03vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:500}
+.pitch span {font:1.06em/1 var(--family-hand);color:var(--accent);letter-spacing:0;white-space:nowrap}
+.heroRole,.firstQuestion p:last-child {margin-top:18px;max-width:48ch;font-size:clamp(17px,1.32vw,21px);line-height:1.5}
+.available {margin-top:14px}
+.firstQuestion {
+  display:grid;gap:6%;align-items:center;
+  padding-block:clamp(36px,6vw,88px);
+  margin-bottom:clamp(56px,7vw,104px);
+  border-block:1px solid var(--rule);
 }
-
-/* A handwritten phrase inside a typeset title. */
-.titleHand {
-  display: inline-block;
-  font-size: 0.95em;
-  font-weight: 400;
+.firstQuestion h2 {font-size:clamp(52px,5.6vw,88px);max-width:11ch;line-height:.98}
+@media(min-width:900px){
+  .hero,.firstQuestion {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
-
-.pitch {
-  margin-top: var(--space-5);
-  max-width: 18ch;
-  font-size: clamp(28px, 3.1vw, 48px);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+@media(max-width:899px){
+  .hero,.firstQuestion {max-width:610px;margin-inline:auto;gap:28px}
+  .firstQuestion {margin-bottom:60px}
 }
-
-.heroRole {
-  margin-top: var(--space-4);
-  font-size: var(--type-body);
-  color: var(--ink);
-}
-
+.titleHand {display:inline-block;font-weight:400;font-size:.95em}
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -156,86 +146,14 @@
   color: var(--muted-ink);
 }
 
-/* Collage of three live screenshots, fanned. */
-.collage {
-  position: relative;
-  aspect-ratio: 16 / 12.5;
-  width: 100%;
-  max-width: 720px;
-  justify-self: center;
-}
-
-.collageShot {
-  --n: 0;
-
-  position: absolute;
-  width: 80%;
-  border: var(--border-width) solid var(--rule);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.6);
-  left: calc(var(--n) * 10%);
-  top: calc(var(--n) * 18%);
-  z-index: calc(3 - var(--n));
-  transform: rotate(calc(-2.5deg + var(--n) * 2.5deg));
-}
-
-.collageBar {
-  display: flex;
-  gap: 5px;
-  height: 22px;
-  align-items: center;
-  padding: 0 10px;
-  border-bottom: var(--border-width) solid var(--rule);
-  background: var(--raised);
-}
-
-.collageBar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--rule);
-}
-
-.collageShot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-}
-
-@media (max-width: 1099px) {
-  .collage {
-    max-width: 560px;
-  }
-}
-
-/* On phones the demos appear a scroll later, in the swipe deck. */
-@media (max-width: 699px) {
-  .collage {
-    display: none;
-  }
-
-
-  .hero {
-    padding-bottom: var(--space-6);
-  }
-
-  .stats {
-    gap: var(--space-3);
-  }
-}
-
 /* ---- Sections --------------------------------------------------------- */
 
 .section {
-  padding-top: calc(var(--section-gap) * 0.74);
+  padding-top: 0;
 }
 
 .sectionHead {
+  padding-top:var(--space-9);
   max-width: 900px;
   margin-bottom: var(--space-8);
 }
@@ -552,30 +470,6 @@
 
 /* ---- Motion ----------------------------------------------------------- */
 
-@keyframes home-enter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes home-deal {
-  from {
-    opacity: 0;
-    transform: translate(60px, 80px) rotate(10deg) scale(0.92);
-  }
-}
-
-@keyframes home-float {
-  50% {
-    translate: 0 -12px;
-  }
-}
-
 @keyframes home-rise {
   from {
     opacity: 0;
@@ -588,12 +482,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .collageShot {
-    animation:
-      home-deal 1200ms cubic-bezier(0.16, 0.8, 0.24, 1) calc(250ms + var(--n) * 150ms) both,
-      home-float 8s ease-in-out calc(1.5s + var(--n) * 1s) infinite;
-  }
-
   @supports (animation-timeline: view()) {
     .sectionHead,
     .role,
@@ -646,20 +534,20 @@
 .stats a { color:inherit; text-decoration:none; }
 .stats a:hover { color:var(--accent); }
 
-.heroText { padding-top:clamp(6px,3.5vw,60px); }
-.statsNote { margin-bottom:32px; }
-@media (max-width:899px) {
-  .hero {gap:26px;max-width:650px;}
-  .heroText {padding:0;}
-  .heroActions {margin-top:16px;}
-  .pitch {margin-top:14px;max-width:25ch;}
-  .heroRole {font-size:16px;margin-top:12px;}
+
+.statsNote {margin-bottom:32px}
+@media(max-width:600px){
+  .hero {padding-block:28px 36px;gap:25px;}
+  .name {font-size:clamp(48px,15vw,84px);margin:12px 0 15px;}
+  .pitch {font-size:clamp(20px,5.7vw,28px)}
+  .heroRole {font-size:16px;line-height:1.44;margin-top:14px;}
+  .heroActions {margin-top:18px;gap:12px;font-size:14px}
+  .ctaPrimary,.ctaLink {font-size:14px}
+  .ctaPrimary {min-height:44px;padding-inline:15px;}
+  .available {font-size:13px;margin-top:10px}
+  .stats {gap:12px}
+  .firstQuestion h2 {font-size:clamp(40px,12vw,60px)}
+  .firstQuestion p:last-child {font-size:16px}
+  .sectionTitle {font-size:clamp(34px,9vw,46px)}
 }
-@media (max-width:600px){
-  .hero {padding-top:12px;gap:16px;}
-  .heroText {display:contents;}
-  .heroRole,.pitch,.heroActions {margin:0;}
-  .heroText > :global(.akStatus) {order:2;margin:0;}
-  .heroActions {order:1;}
-  .hero > article {grid-row:4;}
-}
+@media(max-width:360px){.heroActions {gap:9px}.ctaPrimary,.ctaLink {font-size:13px}.ctaPrimary {padding-inline:11px}}
