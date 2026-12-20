@@ -14,7 +14,7 @@ export default function Resume(){
     <h3>AVP of Technology · Marshall Graduate Student Association</h3>
     <p>2026 – Present · I work with Marshall administration to improve student life and help MBA students build AI and technology skills.</p>
     {work.filter(item=>["market-entry-war-room","bill-buster","escalation-frontier"].includes(item.slug)).map(item=>
-      <section key={item.slug}><h3><Link href={item.casePath}>{item.title} ↗</Link> · 2026</h3><p>{item.tagline}</p></section>)}
+      <section key={item.slug}><h3><Link href={"/work/"+item.slug}>{item.title} ↗</Link> · 2026</h3><p>{item.tagline}</p></section>)}
     <h2>Skills</h2>{skills.map(s=><p key={s.label}><strong>{s.label}</strong> · {s.items.join(" · ")}</p>)}
     <h2>Publication</h2><a href={publication.url}>{publication.title}</a>
     <p>{publication.authors} · {publication.venue}</p><p>{publication.note}</p>

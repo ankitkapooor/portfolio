@@ -340,3 +340,4 @@ pre, code, kbd, samp { font-family: var(--family-code); }
   .akFeature .akIntro .akRow {font-size:14px}
   .akFeature h3 {font-size:clamp(32px,8.8vw,48px)}
 }
+#off-the-clock { scroll-margin-top: 6rem; }

@@ -65,7 +65,7 @@ export function Home({audience}:{audience?:Audience}) {
             <p>I used the wiring of 166,691 neurons in a fruit fly’s nervous system to see whether it could forecast a time series.</p>
             <Link href="/work/flycast">Look inside FlyCast →</Link>
           </div>
-          <div><span className="hand">Off the clock</span>
+          <div id="off-the-clock"><span className="hand">Off the clock</span>
             <h3>My first book came out when I was fourteen.</h3>
             <p>It was science fiction. These days I write poems and defend my position that Arrival beats Interstellar.</p>
             <div className="akRow"><a href={letterboxd} target="_blank" rel="me noopener noreferrer">My Letterboxd ↗</a><Link href="/personal">More about me →</Link></div>
