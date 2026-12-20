@@ -1,0 +1,36 @@
+.page {max-width:1150px;padding-block:clamp(32px,6vw,80px);font-size:17px;line-height:1.5}
+.page a {display:inline-block;font-size:15px;font-weight:500;padding-block:12px}
+.page nav {display:flex;gap:24px}
+.mast,.pair,.poems {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.mast {align-items:center;padding-bottom:clamp(26px,4vw,56px)}
+.mast h1 {font:400 clamp(68px,9vw,122px)/1 Georgia,serif;letter-spacing:-.08em}
+.mast span,.poems h2 span {color:var(--accent);font-size:.83em}
+.mast p {font-size:clamp(18px,1.65vw,23px);line-height:1.35;max-width:37ch}
+.pair,.poems {border-top:1px solid var(--ink);padding-block:clamp(32px,5vw,72px)}
+.index {font:600 12px/1.5 var(--family-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted-ink)}
+.cover .index {margin-top:22px}
+.page h2 {font:400 clamp(36px,4.6vw,64px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:9px 0 18px}
+.page h3 {font-size:clamp(23px,2.4vw,32px);margin:6px 0 12px}
+.notes blockquote {font:400 clamp(19px,1.65vw,23px)/1.43 Georgia,serif}
+.page details {border-top:1px solid var(--rule)}
+.notes details {margin-top:14px}
+.page summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;font-weight:550;list-style:none}
+.page summary::-webkit-details-marker {display:none}
+.page summary span {font:400 24px/1 var(--family-sans);color:var(--accent)}
+.page details[open] summary span {transform:rotate(45deg)}
+.notes summary {color:var(--accent)}
+.notes details[open] summary {margin-bottom:12px}
+.paper {color:#242035;background:repeating-linear-gradient(transparent 0 31px,#3848a118 31px 32px),#fff6dc;padding:10px clamp(18px,3vw,40px) 14px;box-shadow:2px 5px 15px #17133417;--accent:#253ca6;--ink:#171334;--rule:#29234344}
+.paper details:first-child {border:0}
+.paper summary {font:400 clamp(24px,2.6vw,34px)/1.2 var(--family-hand);min-height:64px}
+.paper blockquote {white-space:pre-line;font:400 clamp(17px,1.45vw,20px)/32px Georgia,serif}
+.paper a {margin-bottom:10px}
+@media(max-width:760px){
+  .mast,.pair,.poems {grid-template-columns:minmax(0,1fr);gap:16px}
+  .mast {padding-bottom:12px}
+  .mast h1 {font-size:clamp(64px,19vw,94px)}
+  .pair {padding:22px 0}
+  .cover .index {margin-top:16px}
+  .cover h2 {margin-bottom:0}
+  .notes details {margin-top:6px}
+}

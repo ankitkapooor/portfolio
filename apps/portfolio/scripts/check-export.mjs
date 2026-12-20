@@ -14,7 +14,7 @@ for(const p of work){
 }
 if(process.argv.includes("--data")){console.log("Project catalog valid");process.exit(0)}
 const sitemap=readFileSync("out/sitemap.xml","utf8");
-for(const route of ["index","resume","personal","thinking",...Object.keys(audiences),...work.map(p=>"work/"+p.slug)]){
+for(const route of ["index","resume","personal","alter-ego","thinking",...Object.keys(audiences),...work.map(p=>"work/"+p.slug)]){
   const file=["out/"+route+".html","out/"+route+"/index.html"].find(f=>existsSync(f));
   assert(file,route);
   const html=readFileSync(file,"utf8");
@@ -28,3 +28,6 @@ for(const p of work){
 }
 assert(statSync("out/Ankit-Kapoor.pdf").size>1000);
 assert.deepEqual(readFileSync("out/Ankit-Kapoor.pdf"),readFileSync("public/Ankit-Kapoor.pdf"));
+
+const ego=readFileSync(["out/alter-ego.html","out/alter-ego/index.html"].find(f=>existsSync(f)),"utf8");
+for(const link of ["boxd.it/7A8q3","rateyourmusic.com/~wokepunjabi","instagram.com/kapooooooooor/","CrGMiA3LYLx","CCLChv8FUS6","Bzl69_wJTyL"]) assert(ego.includes(link),link);

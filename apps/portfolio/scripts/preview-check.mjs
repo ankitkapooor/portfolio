@@ -12,7 +12,7 @@ try{
     await page.getByRole("heading",{name:"Ankit Kapoor",exact:true}).waitFor();
     await page.getByRole("button",{name:"Dubai",exact:true}).click();
     await page.getByText(/My thesis explored/).waitFor();
-    if(width<860){
+    if(width<=980){
       await page.getByText("Menu",{exact:false}).first().click();
       await page.getByRole("link",{name:"Experience",exact:true}).waitFor();
       await page.keyboard.press("Escape");

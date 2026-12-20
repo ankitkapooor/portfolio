@@ -48,6 +48,7 @@ export const primaryNav: readonly NavItem[] = [
   { label: "Work", href: "/#work" },
   { label: "Experience", href: "/#experience" },
   { label: "Thinking", href: "/thinking" },
+  { label: "Alter Ego", href: "/alter-ego" },
   { label: "Résumé", href: "/resume" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -58,4 +59,4 @@ export const footerNav: readonly NavItem[] = [
 ] as const;
 
 /** Routes the sitemap should list. Project routes are appended from content. */
-export const staticRoutes = ["/", "/method", "/personal", "/resume", "/thinking"] as const;
+export const staticRoutes = ["/", "/method", "/personal", "/alter-ego", "/resume", "/thinking"] as const;

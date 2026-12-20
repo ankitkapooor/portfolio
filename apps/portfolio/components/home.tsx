@@ -11,7 +11,6 @@ import {
   interests,
   intro,
   languages,
-  letterboxd,
   publication,
   skills,
 } from "@/content/about";
@@ -66,9 +65,9 @@ export function Home({audience}:{audience?:Audience}) {
             <Link href="/work/flycast">Look inside FlyCast →</Link>
           </div>
           <div id="off-the-clock"><span className="hand">Off the clock</span>
-            <h3>My first book came out when I was fourteen.</h3>
-            <p>It was science fiction. These days I write poems and defend my position that Arrival beats Interstellar.</p>
-            <div className="akRow"><a href={letterboxd} target="_blank" rel="me noopener noreferrer">My Letterboxd ↗</a><Link href="/personal">More about me →</Link></div>
+            <h3>Hereditary is a 10/10. Which one?</h3>
+            <p>“When I say Hereditary is the best horror film ever made, it is beyond the confines of preference.” Then there’s the JID song.</p>
+            <div className="akRow"><Link href="/alter-ego">Enter Alter Ego →</Link><Link href="/alter-ego#poems">Read my poems ↓</Link></div>
           </div>
         </div>
         <Directory/>
@@ -117,7 +116,7 @@ export function Home({audience}:{audience?:Audience}) {
                 <dd>{interests.join(", ")}</dd>
               </div>
             </dl>
-          <Link href="/personal">Outside work →</Link></aside>
+          <Link href="/alter-ego">Alter Ego →</Link></aside>
 
           <div className={styles.aboutMain}>
             <h3 id="experience" className={styles.blockTitle}>Experience</h3>
