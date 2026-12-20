@@ -1,12 +1,13 @@
+import {Crate, Television, Poll} from "./readers";
 import Link from "next/link";
 import { instagram, poems, music, reviews } from "@/content/alter-ego";
 import { letterboxd } from "@/content/about";
 import s from "./page.module.css";
 
-const description = "Ankit Kapoor’s double features. A film, a song that belongs with it, and poems from the hours in between.";
+const description = "After Hours, issue 01. From Dune to JID to Abed Nadir, with a few poems before sleep.";
 export const metadata = {
-  title: "Alter Ego", description, alternates: { canonical: "/alter-ego" },
-  openGraph: {title:"Alter Ego · Ankit Kapoor", description}
+  title: "After Hours · Alter Ego", description, alternates: { canonical: "/alter-ego" },
+  openGraph: {title:"After Hours · Ankit Kapoor", description}
 };
 
 function Cover({night=false}:{night?:boolean}) {
@@ -34,41 +35,59 @@ function Cover({night=false}:{night?:boolean}) {
   </svg>;
 }
 
-function Pair({second=false}:{second?:boolean}){
-  const i=second?2:0;
-  return <article className={s.pair} id={second?"hereditary":"dune"}>
-    <div className={s.cover}>
-      <Cover night={second}/>
-      <p className={s.index}>{second?"02  /  Same title":"01  /  Same universe"}</p>
-      <h2>{second?"What runs in the family?":"Did JID just reference Dune?"}</h2>
-    </div>
-    <div className={s.notes}>
-      <p className={s.index}>Film　/　10 out of 10</p>
-      <h3>{second?"Hereditary":"Dune, parts I & II"}</h3>
-      <blockquote>{reviews[i]}</blockquote>
-      <a href={letterboxd} rel="me noopener noreferrer" target="_blank">More films on Letterboxd ↗</a>
-      <details open={!second}>
-        <summary>{second?"On repeat · JID’s Hereditary":"On repeat · Community"} <span aria-hidden="true">＋</span></summary>
-        <p className={s.index}>Track　/　{second?"JID":"JID & Clipse"}</p>
-        <h3>{second?"Hereditary":"Community"}</h3>
-        <blockquote>{reviews[i+1]}</blockquote>
-        <a href={music} rel="me noopener noreferrer" target="_blank">My music on Rate Your Music ↗</a>
-      </details>
-    </div>
-  </article>;
-}
-
 export default function AlterEgo(){
-  return <main id="main" className={`container ${s.page}`}>
-    <header className={s.mast}>
-      <h1>Alter <span className="hand">Ego</span></h1>
-      <div><p>I nearly started chanting in a movie theater. Then a rapper gave me an excuse to bring it up again.</p>
-      <nav aria-label="Alter Ego"><a href="#dune">Film & music ↓</a><a href="#poems">Poems ↓</a></nav></div>
+  return <main id="main" className={s.issue}>
+    <header className={s.front}>
+      <div className={s.line}><span>Alter Ego presents</span><span>By Ankit Kapoor</span><span>No. 01</span></div>
+      <h1>After <i>Hours</i></h1>
+      <div className={s.art}><Cover/><span className={s.scrawl}>turn it up ↘</span></div>
+      <div className={s.headline}>
+        <div><small>Cover story　/　Film × Rap × TV</small>
+        <h2>How did I get from <i>Dune</i> to a community college?</h2></div>
+        <div><p>One desert prophecy, a JID verse and my favorite sitcom. The short answer is <em>Community</em>. Twice.</p>
+        <a href="#dune">Read the story ↓</a></div>
+      </div>
+      <nav aria-label="Issue contents">
+        <a href="#tv">TV guide</a><a href="#rotation">Records</a><a href="#vote">Film duel</a><a href="#poems">Poems</a>
+      </nav>
     </header>
-    <Pair/><Pair second/>
+    <article id="dune" className={s.story}>
+      <div><small>01　/　In the theater</small>
+        <h2>Dune <i>I & II</i></h2>
+        <p>{reviews[0]}</p>
+        <a href={letterboxd} target="_blank" rel="me noopener noreferrer">My film diary on Letterboxd ↗</a></div>
+      <div><small>02　/　In my headphones</small>
+        <h2>Community</h2><strong>JID & Clipse</strong>
+        <p>{reviews[1]}</p></div>
+    </article>
+    <section id="tv" className={s.tv}>
+      <div><small>03　/　Back at Greendale</small>
+        <h2>Previously <i>on…</i></h2>
+        <p>Same title, different obsession. JID slips a film reference into a song. Abed could build an entire episode around one.</p>
+        <span className={s.scribble}>Pass the remote ↘</span>
+      </div>
+      <Television/>
+    </section>
+    <section id="rotation" className={s.music}>
+      <small>Side B　/　Songs I catch myself thinking about</small>
+      <h2>Heavy <i>rotation</i></h2>
+      <p>Pull out a record to read my notes.</p>
+      <Crate/>
+      <a href={music} target="_blank" rel="me noopener noreferrer">More on Rate Your Music ↗</a>
+    </section>
+    <section id="hereditary" className={s.double}>
+      <div><small>Double feature　/　Same name, different fears</small>
+      <h2>Hereditary <i>twice.</i></h2><Cover night/></div>
+      <div><h3>The film · 10/10</h3><p>{reviews[2]}</p>
+      <h3>The track · JID</h3><p>{reviews[3]}</p></div>
+    </section>
+    <section id="vote" className={s.duel}>
+      <small>A hill I’ll die on　/　The sci-fi edition</small>
+      <Poll/>
+    </section>
     <section id="poems" className={s.poems}>
-      <div><p className={s.index}>03　/　Original poems</p>
-        <h2>In my own <span className="hand">hand.</span></h2>
+      <div><small>Last page　/　Original poems</small>
+        <h2>Things I wrote when I should’ve been <i>asleep.</i></h2>
         <p>I published a sci-fi novel, <em>The Book of Destiny</em>, at fourteen. These days I write poems. I even turned my handwriting into the font you see here.</p>
         <a href={instagram} target="_blank" rel="me noopener noreferrer">My poetry on Instagram ↗</a>
       </div>
@@ -80,6 +99,6 @@ export default function AlterEgo(){
         </details>)}
       </div>
     </section>
-    <Link href="/#off-the-clock">← Back to the portfolio</Link>
+    <div className={s.end}><Link href="/#off-the-clock">← Portfolio</Link><span>After Hours　✳　01</span><a href="#main">Cover ↑</a></div>
   </main>;
 }

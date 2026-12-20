@@ -67,7 +67,7 @@ export function Home({audience}:{audience?:Audience}) {
           <div id="off-the-clock"><span className="hand">Off the clock</span>
             <h3>Hereditary is a 10/10. Which one?</h3>
             <p>“When I say Hereditary is the best horror film ever made, it is beyond the confines of preference.” Then there’s the JID song.</p>
-            <div className="akRow"><Link href="/alter-ego">Enter Alter Ego →</Link><Link href="/alter-ego#poems">Read my poems ↓</Link></div>
+            <div className="akRow"><Link href="/alter-ego">Read After Hours →</Link><Link href="/alter-ego#poems">Read my poems ↓</Link></div>
           </div>
         </div>
         <Directory/>
