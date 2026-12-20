@@ -81,7 +81,7 @@ export function RecordSleeve() {
   function show(i:number,fromBottom=false){
     setIndex((i+cards.length)%cards.length);
     if(fromBottom){
-      top.current?.querySelectorAll("nav button")[i]?.focus({preventScroll:true});
+      top.current?.querySelectorAll<HTMLButtonElement>("nav button")[i]?.focus({preventScroll:true});
       if((top.current?.getBoundingClientRect().top??0)<0)
         top.current?.scrollIntoView({block:"start"});
     }
