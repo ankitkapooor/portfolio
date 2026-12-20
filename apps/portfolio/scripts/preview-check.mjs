@@ -1,0 +1,28 @@
+// Run with Playwright and axe-core installed in an isolated test directory.
+import { chromium } from "playwright";
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+const require=createRequire(import.meta.url);
+const origin=process.argv[2]??"http://localhost:3000";
+const browser=await chromium.launch();
+try{
+  for(const width of [360,768,1440]){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+    await page.goto(origin);
+    await page.getByRole("link",{name:/Explore my work/}).click();
+    assert.equal(await page.locator(".akFeature").count(),4);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:"work-"+width+".png"});
+    await page.getByRole("button",{name:"Procedure",exact:true}).click();
+    await page.getByText(/Procedure evidence located/).waitFor();
+    const search=page.getByRole("searchbox");
+    await search.fill("ValueLens");
+    assert.equal(await page.locator("#library .akLine").count(),1);
+    await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+    const errors=await page.evaluate(async()=> (await window.axe.run()).violations.filter(v=>["critical","serious"].includes(v.impact)).map(v=>v.id));
+    assert.deepEqual(errors,[]);
+    await page.locator("#library .akLine").click();
+    await page.getByRole("heading",{name:"ValueLens",exact:true}).waitFor();
+    await page.close();
+  }
+}finally{await browser.close()}

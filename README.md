@@ -1,17 +1,14 @@
-# AI Strategy Portfolio
+# Ankit Kapoor · AI strategy and product portfolio
 
-Four independent applications built from the business requirements documents in
-[`docs/`](docs): a personal editorial portfolio and the three projects it
-describes.
+[Live portfolio](https://ankitkapoor.me) · [Application and deployment guide](apps/portfolio/README.md) · [Résumé](https://ankitkapoor.me/resume)
 
-Each app is a standalone npm project with its own `package.json`, lockfile, and
-`node_modules`. There is no workspace tooling, no shared package, and no shared
-backend — which is what the briefs specify, and what let the four be built in
-parallel without touching each other's files.
+![Market Entry War Room example](apps/portfolio/public/work/market-entry-war-room.jpg)
+
+The portfolio presents fifteen products, with four featured decisions and five role-specific views. Three of the applications live alongside the site in this repository. The directory links to the other source repositories where available.
 
 | App | Port | Brief | What it is |
 |---|---|---|---|
-| [`apps/portfolio`](apps/portfolio) | 3000 | [04](docs/04_Portfolio_Website_BRD.md) | The editorial site and the three case studies |
+| [`apps/portfolio`](apps/portfolio) | 3000 | [04](docs/04_Portfolio_Website_BRD.md) | Next.js portfolio and project directory |
 | [`apps/disrupt-this-business`](apps/disrupt-this-business) | 3001 | [01](docs/01_Disrupt_This_Business_BRD.md) | Four-round competitive strategy game with a deterministic engine |
 | [`apps/the-moat-test`](apps/the-moat-test) | 3002 | [02](docs/02_The_Moat_Test_BRD.md) | Meeting-extraction investigation with a real baseline and benchmark |
 | [`apps/priced-in`](apps/priced-in) | 3003 | [03](docs/03_Priced_In_BRD.md) | Reverse-valuation workbench with a decimal FCFF engine |
@@ -59,7 +56,7 @@ node tools/screenshots.mjs      # writes docs/screenshots at 360/768/1440
 node tools/overflow-check.mjs   # fails loudly on horizontal overflow at 360px
 ```
 
-## Current state
+## Original release notes (historical)
 
 All four applications run, their test suites pass, and all four are configured
 for deployment to Cloudflare Pages — see
